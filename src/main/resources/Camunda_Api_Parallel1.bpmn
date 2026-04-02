@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1gn4zdw" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.43.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="Camunda_Api_Parallel1" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0m42hfx</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0m42hfx" sourceRef="StartEvent_1" targetRef="Gateway_1hctdab" />
+    <bpmn:parallelGateway id="Gateway_1hctdab">
+      <bpmn:incoming>Flow_0m42hfx</bpmn:incoming>
+      <bpmn:outgoing>Flow_04i5vrb</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1ypn5re</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_04i5vrb" sourceRef="Gateway_1hctdab" targetRef="user_validation" />
+    <bpmn:sequenceFlow id="Flow_1qkscdh" sourceRef="user_validation" targetRef="Gateway_1af2onj" />
+    <bpmn:parallelGateway id="Gateway_1af2onj">
+      <bpmn:incoming>Flow_1qkscdh</bpmn:incoming>
+      <bpmn:incoming>Flow_0gfdwd4</bpmn:incoming>
+      <bpmn:outgoing>Flow_0y21sx5</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_0gfdwd4" sourceRef="approve_reject" targetRef="Gateway_1af2onj" />
+    <bpmn:endEvent id="Event_02wr0lq">
+      <bpmn:incoming>Flow_0y21sx5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0y21sx5" sourceRef="Gateway_1af2onj" targetRef="Event_02wr0lq" />
+    <bpmn:userTask id="user_validation" name="user_validation">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_06j0txu" />
+        <zeebe:assignmentDefinition assignee="demo" />
+        <zeebe:ioMapping>
+          <zeebe:output target="OutputVariable_3rnrk1h" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_04i5vrb</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qkscdh</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="approve_reject" name="approve_reject">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:assignmentDefinition assignee="demo" />
+        <zeebe:formDefinition formId="Form_0804g9p" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ypn5re</bpmn:incoming>
+      <bpmn:outgoing>Flow_0gfdwd4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1ypn5re" sourceRef="Gateway_1hctdab" targetRef="approve_reject" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Camunda_Api_Parallel1">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1ompt0f_di" bpmnElement="Gateway_1hctdab">
+        <dc:Bounds x="265" y="155" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_15v6op2_di" bpmnElement="Gateway_1af2onj">
+        <dc:Bounds x="675" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_02wr0lq_di" bpmnElement="Event_02wr0lq">
+        <dc:Bounds x="872" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0xqkkin_di" bpmnElement="user_validation">
+        <dc:Bounds x="430" y="70" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0x22wr3_di" bpmnElement="approve_reject">
+        <dc:Bounds x="440" y="240" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0m42hfx_di" bpmnElement="Flow_0m42hfx">
+        <di:waypoint x="218" y="180" />
+        <di:waypoint x="265" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04i5vrb_di" bpmnElement="Flow_04i5vrb">
+        <di:waypoint x="290" y="155" />
+        <di:waypoint x="290" y="90" />
+        <di:waypoint x="430" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qkscdh_di" bpmnElement="Flow_1qkscdh">
+        <di:waypoint x="530" y="90" />
+        <di:waypoint x="700" y="90" />
+        <di:waypoint x="700" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gfdwd4_di" bpmnElement="Flow_0gfdwd4">
+        <di:waypoint x="540" y="280" />
+        <di:waypoint x="700" y="280" />
+        <di:waypoint x="700" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0y21sx5_di" bpmnElement="Flow_0y21sx5">
+        <di:waypoint x="725" y="200" />
+        <di:waypoint x="872" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ypn5re_di" bpmnElement="Flow_1ypn5re">
+        <di:waypoint x="290" y="205" />
+        <di:waypoint x="290" y="280" />
+        <di:waypoint x="440" y="280" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
